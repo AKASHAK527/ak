@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sticker World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Moving background -->
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-text">
+      <p class="hand">tap me, drag me, spin me</p>
+      <h1 id="title">Sticker World</h1>
+      <p class="lead">Every little moment, turned into a sticker and let loose on the page.</p>
+      <div class="actions">
+        <button class="btn btn-hot" id="rainBtn">Make it rain</button>
+        <a class="btn btn-ghost" href="#board">Open the sticker board</a>
+      </div>
+    </div>
+
+    <div class="hero-stack" id="heroStack">
+      <div class="halo"></div>
+      <div class="stack-card c1" data-pop><img src="images/s8.png" alt="Sticker" /></div>
+      <div class="stack-card c2" data-pop><img src="images/s2.png" alt="Sticker" /></div>
+      <div class="stack-card c3" data-pop><img src="images/s4.png" alt="Sticker" /></div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <section class="marquee-wrap" aria-hidden="true">
+    <div class="marquee" id="marqueeA"></div>
+    <div class="marquee reverse" id="marqueeB"></div>
+  </section>
+
+  <!-- 3D RING -->
+  <section class="section" id="ring-section">
+    <h2>The sticker carousel</h2>
+    <p class="sub">Drag left or right to spin it yourself.</p>
+    <div class="scene" id="scene">
+      <div class="ring" id="ring"></div>
+    </div>
+  </section>
+
+  <!-- TILT GALLERY -->
+  <section class="section" id="gallery">
+    <h2>Shiny cards</h2>
+    <p class="sub">Move your mouse over a card and the sticker leaps out.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- BOARD -->
+  <section class="section" id="board">
+    <h2>Your sticker board</h2>
+    <p class="sub">Drag stickers anywhere. Double-click one to spin it.</p>
+    <div class="board" id="boardArea"></div>
+    <div class="actions center">
+      <button class="btn btn-hot" id="shuffleBtn">Shuffle</button>
+      <button class="btn btn-ghost" id="rainBtn2">Make it rain</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="hand big">made with love and a lot of stickers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
