@@ -9,13 +9,46 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="locked">
+
+  <!-- DOOR (first screen after scanning the QR) -->
+  <div class="door-wrap" id="door">
+    <div class="door-frame" id="doorFrame">
+      <div class="light"></div>
+      <div class="leaf left"><div class="panels"></div><span class="knob"></span></div>
+      <div class="leaf right"><div class="panels"></div><span class="knob"></span></div>
+    </div>
+    <button class="open-btn" id="openBtn" aria-label="Open the door">OPEN</button>
+    <p class="door-hint" id="doorHint">Tap the green button</p>
+  </div>
+
+  <!-- LETTER (shows after the door opens) -->
+  <div class="letter-wrap" id="letter">
+    <div class="hearts-rise" id="heartsRise" aria-hidden="true"></div>
+    <article class="paper">
+      <div class="seal" aria-hidden="true">&#10084;</div>
+      <p class="l to">To,</p>
+      <p class="l to">The Janeman.......</p>
+      <p class="l big">I LOVE YOU &ldquo;JAAN&rdquo;</p>
+      <p class="l subj">Subject: MY WORLD MY LIFE NAN KHUSHI</p>
+      <p class="l body">Janu, Khushi inda KhushiAkash aade, nan ninge yen helbeku andre , I AM A STUDENT OF YOUR <mark>HEART</mark> . NINGE HEART EDRU NAN HEART YAAKE KADEE?? DINAA PURTI OODTANE ERTIYAA NAN HEART ALII MIND ALLII <mark>MANSALII</mark> , SUST AAGALVA NINGE? I GOT A MISSING VALUE OF X(YOU) JANU. NAANU SIN SQUARE NINU COS SQUARE TOGETHER WE ARE 1 <mark>JANU</mark> . <mark>THANKYOU</mark> .</p>
+      <p class="l">LOVING UHHHHHH</p>
+      <p class="l">YOUR BANGARA</p>
+      <div class="l sign">
+        <p>NAME &ndash; PYAR KA AKASH</p>
+        <p>CLASS- DIL HAI TUMARA</p>
+        <p>ROOL NO &nbsp;- 13MERA7</p>
+      </div>
+      <button class="btn btn-hot l enter" id="enterBtn">Enter Sticker World &#10140;</button>
+    </article>
+  </div>
 
   <!-- Moving background -->
   <div class="aurora" aria-hidden="true"></div>
   <div class="floaters" id="floaters" aria-hidden="true"></div>
   <div class="rain" id="rain" aria-hidden="true"></div>
 
+  <main id="site">
   <!-- HERO -->
   <header class="hero" id="top">
     <div class="hero-text">
@@ -72,6 +105,10 @@
   <footer class="footer">
     <p class="hand big">made with love and a lot of stickers</p>
   </footer>
+  </main>
+
+  <audio id="bgm" src="bg.mp3" loop preload="auto"></audio>
+  <button class="music-btn" id="musicBtn" aria-label="Play or pause music">&#127925;</button>
 
   <script src="script.js"></script>
 </body>

@@ -14,9 +14,11 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const t = document.getElementById("title");
   const text = t.textContent;
   t.setAttribute("aria-label", text);
-  t.innerHTML = [...text]
-    .map((c, i) => `<span class="ch ${c === " " ? "space" : ""}" style="--i:${i}" aria-hidden="true">${c === " " ? "&nbsp;" : c}</span>`)
-    .join("");
+  let i = 0;
+  t.innerHTML = text
+    .split(" ")
+    .map((w) => `<span class="word">${[...w].map((c) => `<span class="ch" style="--i:${i++}" aria-hidden="true">${c}</span>`).join("")}</span>`)
+    .join(" ");
 })();
 
 /* ---------- Floating stickers everywhere (with parallax) ---------- */
@@ -275,3 +277,54 @@ addEventListener("pointermove", (e) => {
     { duration: 800, easing: "ease-out", fill: "forwards" }
   ).onfinish = () => s.remove();
 });
+
+/* ===== DOOR -> LETTER -> SITE ===== */
+(() => {
+  const door = document.getElementById("door");
+  const letter = document.getElementById("letter");
+  const openBtn = document.getElementById("openBtn");
+  const enterBtn = document.getElementById("enterBtn");
+  const bgm = document.getElementById("bgm");
+  const musicBtn = document.getElementById("musicBtn");
+
+  // stagger the letter lines
+  letter.querySelectorAll(".l").forEach((el, i) => el.style.setProperty("--n", i));
+
+  // floating hearts behind the letter
+  const rise = document.getElementById("heartsRise");
+  for (let i = 0; i < 16; i++) {
+    const h = document.createElement("span");
+    h.textContent = pick(["❤", "💖", "💕", "✨"]);
+    h.style.left = `${rand(0, 100)}%`;
+    h.style.fontSize = `${rand(16, 34)}px`;
+    h.style.animationDuration = `${rand(7, 13)}s`;
+    h.style.animationDelay = `${rand(0, 8)}s`;
+    rise.appendChild(h);
+  }
+
+  // music (a tap on the green button is the permission browsers need to play sound)
+  bgm.volume = 0.5;
+  bgm.addEventListener("play", () => { musicBtn.classList.add("playing"); musicBtn.textContent = "🔊"; });
+  bgm.addEventListener("pause", () => { musicBtn.classList.remove("playing"); musicBtn.textContent = "🎵"; });
+  musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    bgm.paused ? bgm.play().catch(() => {}) : bgm.pause();
+  });
+
+  openBtn.addEventListener("click", () => {
+    if (door.classList.contains("opening")) return;
+    door.classList.add("opening");
+    bgm.play().catch(() => {});          // silently ignored if there is no bg.mp3
+    musicBtn.classList.add("visible");
+    setTimeout(() => letter.classList.add("show"), 1500);
+    setTimeout(() => door.classList.add("gone"), 1900);
+    setTimeout(() => door.remove(), 3200);
+  });
+
+  enterBtn.addEventListener("click", () => {
+    letter.classList.add("leaving");
+    document.body.classList.remove("locked");
+    window.scrollTo(0, 0);
+    setTimeout(() => letter.remove(), 900);
+  });
+})();
